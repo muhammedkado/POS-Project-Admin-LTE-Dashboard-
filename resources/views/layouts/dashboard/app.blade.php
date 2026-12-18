@@ -31,8 +31,9 @@
     @endif
 
     <style>
+        /* Logical property: the gap stays between icon and label in RTL too. */
         .mr-2{
-            margin-right: 5px;
+            margin-inline-end: 6px;
         }
 
     </style>
