@@ -1,0 +1,84 @@
+/*
+ * Kado POS: small accessibility/layout fixes on top of AdminLTE 2.
+ * Loaded after AdminLTE / AdminLTE-rtl, so it works for both EN and AR.
+ */
+
+/* Dashboard tiles: darker backgrounds so white text passes WCAG AA (4.5:1). */
+.small-box.bg-aqua   { background-color: #00809f !important; } /* was #00c0ef, 2.15:1 -> 4.58:1 */
+.small-box.bg-yellow { background-color: #b45309 !important; } /* was #f39c12, 2.19:1 -> 5.02:1 */
+.small-box.bg-green  { background-color: #047857 !important; } /* was #00a65a, 3.18:1 -> 5.48:1 */
+.small-box.bg-red    { background-color: #b91c1c !important; } /* was #dd4b39, 4.09:1 -> 6.47:1 */
+
+.small-box > .small-box-footer { color: #fff; } /* was white at 80% opacity */
+
+/* Big tile numbers shrink on narrow screens instead of overflowing the tile. */
+.small-box h3 {
+    font-size: clamp(22px, 5.5vw, 38px);
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+/* Products list */
+.products-table .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.products-table .product-thumb {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.products-table .product-thumb-placeholder {
+    background: #eee;
+    border: 1px solid #ddd;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 38px;
+    text-align: center;
+}
+
+/* Edit and Delete on one line. */
+.products-table .products-actions {
+    white-space: nowrap;
+}
+
+.products-table .products-actions .btn,
+.products-table .products-actions form {
+    vertical-align: middle;
+}
+
+/* Bootstrap's .table-responsive sets nowrap on every cell below 768px; let the
+   description wrap so the table only scrolls as far as it has to. */
+.table-responsive > .products-table > tbody > tr > td.products-desc {
+    white-space: normal;
+    min-width: 180px;
+}
+
+/* Keyboard focus: AdminLTE removes the outline on a:focus. Show it for
+   keyboard users (focus-visible) in the sidebar. */
+.main-sidebar a:focus-visible {
+    outline: 2px solid #3c8dbc;
+    outline-offset: 2px;
+}
+
+/* Breadcrumb: #777 on #ecf0f5 is 3.91:1, #595959 passes (also on the #d2d6de
+   mobile breadcrumb background). */
+.content-header > .breadcrumb > li,
+.content-header > .breadcrumb > .active {
+    color: #595959;
+}
+
+/* Badges and the sidebar "Online" status were 10.5-11px. */
+.content-wrapper .label,
+.content-wrapper .badge,
+.user-panel > .info > a {
+    font-size: 12px;
+}

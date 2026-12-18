@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="{{ LaravelLocalization::getCurrentLocaleDirection() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ LaravelLocalization::getCurrentLocaleDirection() }}">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,10 +10,7 @@
     <link rel="stylesheet" href="{{ asset('dashboard_files/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('dashboard_files/css/ionicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('dashboard_files/css/skin-blue.min.css') }}">
-    {{--<link rel="stylesheet" href="../../plugins/select2/css/select2.min.css">
-    <link rel="stylesheet" href="../../plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">--}}
     <link rel="stylesheet" href="{{ asset('dashboard_files/css/select2/css/select2.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('dashboard_files/css/select2-bootstrap4.min.css') }}">
 
     @if (app()->getLocale() === 'ar')
         <link rel="stylesheet" href="{{ asset('dashboard_files/css/font-awesome-rtl.min.css') }}">
@@ -33,9 +30,13 @@
         <link rel="stylesheet" href="{{ asset('dashboard_files/css/AdminLTE.min.css') }}">
     @endif
 
+    {{-- Local fixes on top of AdminLTE (contrast, focus, responsive tables); after AdminLTE so they win. --}}
+    <link rel="stylesheet" href="{{ asset('dashboard_files/css/ui-fixes.css') }}?v={{ @filemtime(public_path('dashboard_files/css/ui-fixes.css')) }}">
+
     <style>
+        /* Logical property: the gap stays between icon and label in RTL too. */
         .mr-2{
-            margin-right: 5px;
+            margin-inline-end: 6px;
         }
 
     </style>

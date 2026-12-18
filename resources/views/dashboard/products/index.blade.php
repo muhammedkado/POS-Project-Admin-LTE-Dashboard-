@@ -28,7 +28,7 @@
                                     <select class="form-control select2" name="category_id" style="width: 100%;">
                                         <option value="" selected>{{__('All Category')}}</option>
                                         @foreach($categories as $category)
-                                            <option value="{{$category->id}}" {{ request()->category_id == $category->id ? 'selected' : ''}}>{{$category->name}}</option>
+                                            <option value="{{$category->id}}" {{ request()->category_id == $category->id ? 'selected' : ''}}>{{$category->display_name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -45,35 +45,47 @@
                         </form>
                     </div>
                     <div class="box-body">
-                        <table class="table table-bordered">
+                        <div class="table-responsive">
+                        <table class="table table-bordered products-table">
                             <thead>
                             <tr>
                                 <th>#</th>
                                 <th>{{__('Name')}}</th>
                                 <th>{{__('Description')}}</th>
                                 <th>{{__('Category')}}</th>
-                                <th>{{__('Image')}}</th>
-                                <th>{{__('Purchasing Price')}}</th>
-                                <th>{{__('Selling Price')}}</th>
-                                <th>{{__('Profit Percent')}} %</th>
-                                <th>{{__('Stock')}}</th>
+                                <th class="hidden-xs">{{__('Image')}}</th>
+                                <th class="num">{{__('Purchasing Price')}}</th>
+                                <th class="num">{{__('Selling Price')}}</th>
+                                <th class="num">{{__('Profit Percent')}} %</th>
+                                <th class="num">{{__('Stock')}}</th>
                                 <th>{{__('Action')}}</th>
                             </tr>
                             </thead>
-                            @if($products->count() > 0)
                             <tbody>
-                            @foreach($products as $index => $product)
+                            @forelse($products as $index => $product)
                                 <tr>
                                     <td>{{$index +1}}</td>
                                     <td>{{$product->name}}</td>
-                                    <td>{!! $product->description !!}</td>
-                                    <td>{{$product->category->name}}</td>
-                                    <td><img src="{{$product->image_path}}" alt="not found" style="max-width: 100px; max-height: 100px" class="img-thumbnail"></td>
-                                    <td>{{$product->purchasing_price}}</td>
-                                    <td>{{$product->selling_price}}</td>
-                                    <td>{{$product->profit_percent}} %</td>
-                                    <td>{{$product->stock}}</td>
-                                    <td>
+                                    <td class="products-desc">{{ html_entity_decode(strip_tags($product->description), ENT_QUOTES | ENT_HTML5) }}</td>
+                                    <td>{{$product->category?->display_name}}</td>
+                                    <td class="hidden-xs">
+                                        @if($product->hasCustomImage())
+                                            <img src="{{$product->image_path}}" alt="{{$product->name}}" width="40" height="40" class="product-thumb">
+                                        @else
+                                            <span class="product-thumb product-thumb-placeholder" aria-hidden="true">{{$product->initials}}</span>
+                                        @endif
+                                    </td>
+                                    <td class="num">{{$product->purchasing_price}}</td>
+                                    <td class="num">{{$product->selling_price}}</td>
+                                    <td class="num">{{$product->profit_percent}} %</td>
+                                    <td class="num">
+                                        @if($product->stock < 5)
+                                            <span class="label label-danger">{{$product->stock}}</span>
+                                        @else
+                                            {{$product->stock}}
+                                        @endif
+                                    </td>
+                                    <td class="products-actions">
                                         @if(auth()->user()->hasPermission('products_update'))
                                             <a href="{{ route('dashboard.products.edit', ['product' => $product->id]) }}" class="btn btn-info btn-sm"><li class="fa fa-edit mr-2"> </li>{{ __('Edit') }}</a>
                                         @else
@@ -84,21 +96,21 @@
                                             <form action="{{ route('dashboard.products.destroy', ['product' => $product->id]) }}" method="post" style="display: inline-block">
                                                 @csrf
                                                 {{method_field('delete')}}
-                                                <button type="submit" class="btn btn-danger btn-sm delete"><li class="fa fa-trash mr-2"> </li>{{__('Delete')}}</button>
+                                                <button type="submit" class="btn btn-default btn-xs delete"><li class="fa fa-trash text-danger mr-2"> </li>{{__('Delete')}}</button>
                                             </form>
                                         @else
-                                            <button type="submit" class="btn btn-danger btn-sm disabled"><li class="fa fa-trash mr-2"> </li>{{__('Delete')}}</button>
+                                            <button type="submit" class="btn btn-default btn-xs disabled"><li class="fa fa-trash text-danger mr-2"> </li>{{__('Delete')}}</button>
                                         @endif
                                     </td>
                                 </tr>
-                            @endforeach
-                            @else
+                            @empty
                                 <tr>
-                                    <td colspan="8" class="text-center">{{__('No Data Found')}}</td>
+                                    <td colspan="10" class="text-center">{{__('No Data Found')}}</td>
                                 </tr>
-                            @endif
+                            @endforelse
                             </tbody>
                         </table>
+                        </div>
                         {{$products->appends(request()->query())->links()}}
                     </div>
                 </div>

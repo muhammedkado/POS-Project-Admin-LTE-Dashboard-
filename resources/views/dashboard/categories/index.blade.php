@@ -50,7 +50,7 @@
                             @foreach($categories as $index => $category)
                                 <tr>
                                     <td>{{$index +1}}</td>
-                                    <td>{{$category->name}}</td>
+                                    <td>{{$category->display_name}}</td>
                                     <td>{{ $category->products->count() ?? 0 }}</td>
                                     <td><a href="{{route('dashboard.products.index', ['category_id' => $category->id])}}" class="btn btn-info btn-sm">{{__('Related Product')}}</a></td>
                                     <td>

@@ -43,7 +43,7 @@
                             <label>{{__('Categories')}}</label>
                             <select class="form-control select2" name="category_id" style="width: 100%;">
                                 @foreach($categories as $category)
-                                    <option {{$product->category_id === $category->id ? 'selected' : ''}} value="{{$category->id}}">{{$category->name}}</option>
+                                    <option {{$product->category_id === $category->id ? 'selected' : ''}} value="{{$category->id}}">{{$category->display_name}}</option>
                                 @endforeach
                             </select>
                         </div>

@@ -115,7 +115,7 @@ class UserController extends Controller
         }
 
         $file = $request->file('image');
-        $filename = Str::random(20) . '.' . $file->getClientOriginalExtension();
+        $filename = Str::random(20) . '.' . ($file->guessExtension() ?: 'jpg'); // extension from the file's content, never from the client's filename
         $file->move(public_path('uploads/user_images'), $filename);
 
         return $filename;
