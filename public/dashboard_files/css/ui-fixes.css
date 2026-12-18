@@ -61,3 +61,24 @@
     white-space: normal;
     min-width: 180px;
 }
+
+/* Keyboard focus: AdminLTE removes the outline on a:focus. Show it for
+   keyboard users (focus-visible) in the sidebar. */
+.main-sidebar a:focus-visible {
+    outline: 2px solid #3c8dbc;
+    outline-offset: 2px;
+}
+
+/* Breadcrumb: #777 on #ecf0f5 is 3.91:1, #595959 passes (also on the #d2d6de
+   mobile breadcrumb background). */
+.content-header > .breadcrumb > li,
+.content-header > .breadcrumb > .active {
+    color: #595959;
+}
+
+/* Badges and the sidebar "Online" status were 10.5-11px. */
+.content-wrapper .label,
+.content-wrapper .badge,
+.user-panel > .info > a {
+    font-size: 12px;
+}
