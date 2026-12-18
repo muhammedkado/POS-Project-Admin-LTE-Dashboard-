@@ -1,0 +1,20 @@
+/*
+ * Kado POS: small accessibility/layout fixes on top of AdminLTE 2.
+ * Loaded after AdminLTE / AdminLTE-rtl, so it works for both EN and AR.
+ */
+
+/* Dashboard tiles: darker backgrounds so white text passes WCAG AA (4.5:1). */
+.small-box.bg-aqua   { background-color: #00809f !important; } /* was #00c0ef, 2.15:1 -> 4.58:1 */
+.small-box.bg-yellow { background-color: #b45309 !important; } /* was #f39c12, 2.19:1 -> 5.02:1 */
+.small-box.bg-green  { background-color: #047857 !important; } /* was #00a65a, 3.18:1 -> 5.48:1 */
+.small-box.bg-red    { background-color: #b91c1c !important; } /* was #dd4b39, 4.09:1 -> 6.47:1 */
+
+.small-box > .small-box-footer { color: #fff; } /* was white at 80% opacity */
+
+/* Big tile numbers shrink on narrow screens instead of overflowing the tile. */
+.small-box h3 {
+    font-size: clamp(22px, 5.5vw, 38px);
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}

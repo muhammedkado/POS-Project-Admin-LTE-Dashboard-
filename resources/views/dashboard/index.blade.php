@@ -56,11 +56,13 @@
                 <div class="col-lg-3 col-xs-6">
                     <div class="small-box bg-red">
                         <div class="inner">
-                            <h3>${{ number_format($stats['inventory_value'], 0) }}</h3>
+                            <h3 title="${{ number_format($stats['inventory_value'], 0) }}">{{ $stats['inventory_value_compact'] }}</h3>
                             <p>{{ __('Inventory value') }}</p>
                         </div>
                         <div class="icon"><i class="fa fa-money"></i></div>
-                        <span class="small-box-footer">&nbsp;</span>
+                        <a href="{{ route('dashboard.products.index') }}" class="small-box-footer">
+                            {{ __('More info') }} <i class="fa fa-arrow-circle-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>

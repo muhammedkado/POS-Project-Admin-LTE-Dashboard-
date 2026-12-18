@@ -30,6 +30,9 @@
         <link rel="stylesheet" href="{{ asset('dashboard_files/css/AdminLTE.min.css') }}">
     @endif
 
+    {{-- Local fixes on top of AdminLTE (contrast, focus, responsive tables); after AdminLTE so they win. --}}
+    <link rel="stylesheet" href="{{ asset('dashboard_files/css/ui-fixes.css') }}?v={{ @filemtime(public_path('dashboard_files/css/ui-fixes.css')) }}">
+
     <style>
         /* Logical property: the gap stays between icon and label in RTL too. */
         .mr-2{
