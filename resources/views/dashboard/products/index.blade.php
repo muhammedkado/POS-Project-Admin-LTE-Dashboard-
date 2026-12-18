@@ -66,7 +66,7 @@
                                 <tr>
                                     <td>{{$index +1}}</td>
                                     <td>{{$product->name}}</td>
-                                    <td class="products-desc">{!! $product->description !!}</td>
+                                    <td class="products-desc">{{ html_entity_decode(strip_tags($product->description), ENT_QUOTES | ENT_HTML5) }}</td>
                                     <td>{{$product->category?->display_name}}</td>
                                     <td class="hidden-xs">
                                         @if($product->hasCustomImage())
