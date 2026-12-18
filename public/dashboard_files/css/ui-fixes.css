@@ -18,3 +18,46 @@
     position: relative;
     z-index: 1;
 }
+
+/* Products list */
+.products-table .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.products-table .product-thumb {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.products-table .product-thumb-placeholder {
+    background: #eee;
+    border: 1px solid #ddd;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 38px;
+    text-align: center;
+}
+
+/* Edit and Delete on one line. */
+.products-table .products-actions {
+    white-space: nowrap;
+}
+
+.products-table .products-actions .btn,
+.products-table .products-actions form {
+    vertical-align: middle;
+}
+
+/* Bootstrap's .table-responsive sets nowrap on every cell below 768px; let the
+   description wrap so the table only scrolls as far as it has to. */
+.table-responsive > .products-table > tbody > tr > td.products-desc {
+    white-space: normal;
+    min-width: 180px;
+}
