@@ -15,4 +15,16 @@ class Category extends Model
     {
         return $this->hasMany(Product::class);
     }
+
+    /**
+     * Name to show in the UI: the stored name run through the JSON
+     * translations (lang/ar.json carries the seeded category names), so
+     * names without a translation, e.g. ones a visitor typed, show as stored.
+     */
+    public function getDisplayNameAttribute(): string
+    {
+        $translated = __($this->name);
+
+        return is_string($translated) && $translated !== '' ? $translated : (string) $this->name;
+    }
 }

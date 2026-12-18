@@ -44,7 +44,7 @@
                             <select class="form-control select2" name="category_id" style="width: 100%;">
                                 <option value="" selected disabled>{{__('Please choose one category')}}</option>
                                 @foreach($categories as $category)
-                                    <option value="{{$category->id}}" {{ old('category_id') == $category->id ? 'selected' : ''}}>{{$category->name}}</option>
+                                    <option value="{{$category->id}}" {{ old('category_id') == $category->id ? 'selected' : ''}}>{{$category->display_name}}</option>
                                 @endforeach
                             </select>
                         </div>

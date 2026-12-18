@@ -28,7 +28,7 @@
                                     <select class="form-control select2" name="category_id" style="width: 100%;">
                                         <option value="" selected>{{__('All Category')}}</option>
                                         @foreach($categories as $category)
-                                            <option value="{{$category->id}}" {{ request()->category_id == $category->id ? 'selected' : ''}}>{{$category->name}}</option>
+                                            <option value="{{$category->id}}" {{ request()->category_id == $category->id ? 'selected' : ''}}>{{$category->display_name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -67,7 +67,7 @@
                                     <td>{{$index +1}}</td>
                                     <td>{{$product->name}}</td>
                                     <td>{!! $product->description !!}</td>
-                                    <td>{{$product->category->name}}</td>
+                                    <td>{{$product->category?->display_name}}</td>
                                     <td><img src="{{$product->image_path}}" alt="not found" style="max-width: 100px; max-height: 100px" class="img-thumbnail"></td>
                                     <td>{{$product->purchasing_price}}</td>
                                     <td>{{$product->selling_price}}</td>

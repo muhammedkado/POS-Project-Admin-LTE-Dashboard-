@@ -77,7 +77,7 @@
                                 @forelse($lowStock as $product)
                                     <tr>
                                         <td>{{ $product->name }}</td>
-                                        <td>{{ $product->category?->name }}</td>
+                                        <td>{{ $product->category?->display_name }}</td>
                                         <td><span class="label label-danger">{{ $product->stock }}</span></td>
                                     </tr>
                                 @empty
@@ -100,7 +100,7 @@
                                 @foreach($latestProducts as $product)
                                     <tr>
                                         <td>{{ $product->name }}</td>
-                                        <td>{{ $product->category?->name }}</td>
+                                        <td>{{ $product->category?->display_name }}</td>
                                         <td>${{ number_format($product->selling_price, 2) }}</td>
                                     </tr>
                                 @endforeach
@@ -120,7 +120,7 @@
                         <div class="box-body">
                             @foreach($productsPerCategory as $category)
                                 <div style="margin-bottom:10px">
-                                    <span>{{ $category->name }}</span>
+                                    <span>{{ $category->display_name }}</span>
                                     <div class="progress progress-sm" style="margin:4px 0">
                                         <div class="progress-bar progress-bar-aqua" style="width: {{ $stats['products'] ? round($category->products_count / $stats['products'] * 100) : 0 }}%"></div>
                                     </div>
